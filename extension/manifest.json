@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "Vocavi",
   "description": "__MSG_extDescription__",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "default_locale": "en",
   "homepage_url": "https://github.com/QCG5OLF5ZU9L2W/Vocavi",
   "icons": {
@@ -41,6 +41,9 @@
       "data_collection_permissions": {
         "required": ["personallyIdentifyingInfo"]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   }
 }
