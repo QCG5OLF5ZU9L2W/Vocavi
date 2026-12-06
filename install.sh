@@ -195,8 +195,21 @@ main() {
     [ -n "$URL" ] || warn "Selbsttest fehlgeschlagen. Läuft Apache/PHP und ist $WEBROOT das Web-Root? (Option --webroot)"
   fi
 
+  # ---------- reachability (also without a token) ----------
+  if [ -z "$URL" ]; then
+    local base
+    for base in "https://127.0.0.1" "http://127.0.0.1"; do
+      if curl -ks --max-time 10 "$base/$DIR/vocavi.php" 2>/dev/null | grep -q 'method_not_allowed'; then
+        URL="${base%%://*}://$(primary_host)/$DIR/vocavi.php"
+        ok "Skript erreichbar über ${base%%://*}."
+        break
+      fi
+    done
+    [ -n "$URL" ] || warn "Skript lokal nicht erreichbar. Läuft Apache/PHP und ist $WEBROOT das Web-Root? (Option --webroot)"
+  fi
+
   # ---------- summary ----------
-  local SHOWURL="${URL:-https://$(primary_host)/$DIR/vocavi.php}"
+  local SHOWURL="${URL:-http://$(primary_host)/$DIR/vocavi.php}"
   echo
   echo "────────────────────────────────────────────────────────────"
   echo " Vocavi – Einstellungen für das Firefox-Add-on"
