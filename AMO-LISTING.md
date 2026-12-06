@@ -95,6 +95,11 @@ Permissions:
 Data collection: the selected/clicked phone number is transmitted to the
 user's own PBX to place the call, declared as personallyIdentifyingInfo.
 
+content_security_policy: the default MV3 policy is kept except for
+"upgrade-insecure-requests". Many self-hosted PBXs in local networks only
+serve plain HTTP, and the upgrade silently breaks the request to the
+user-configured server. script-src stays 'self'.
+
 No remote code, no minified or bundled code, no third-party libraries.
 
 Testing without a PBX: the server script is included in the public repository

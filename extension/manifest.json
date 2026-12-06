@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "Vocavi",
   "description": "__MSG_extDescription__",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "default_locale": "en",
   "homepage_url": "https://github.com/QCG5OLF5ZU9L2W/Vocavi",
   "icons": {
@@ -27,6 +27,9 @@
     "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html",
     "default_icon": "icons/icon.svg"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'"
   },
   "options_ui": {
     "page": "options.html"
