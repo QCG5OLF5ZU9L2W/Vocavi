@@ -18,12 +18,48 @@ Firefox-Add-on ──HTTPS + Token──▶ vocavi.php (auf der FreePBX) ──A
 |---|---|
 | `extension/` | Firefox-Add-on (Manifest V3, Deutsch/Englisch) |
 | `server/` | `vocavi.php`, `config.example.php`, `.htaccess` |
+| `install.sh` | Installer für die FreePBX (`curl … \| sudo bash`) |
 | `AMO-LISTING.md` | Texte und Reviewer-Hinweise für addons.mozilla.org |
 | `PRIVACY.md` | Datenschutzerklärung für die AMO-Seite |
 
 ---
 
 ## 1. Server einrichten (FreePBX 16/17)
+
+Ein Webserver muss nicht eingerichtet werden: FreePBX bringt Apache mit PHP mit, und Vocavi liegt einfach als Ordner neben der Admin-Oberfläche (`/var/www/html/vocavi`).
+
+### Schnellinstallation
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/QCG5OLF5ZU9L2W/Vocavi/main/install.sh | sudo bash
+```
+
+Das Skript
+- lädt die Server-Dateien von GitHub nach `/var/www/html/vocavi`,
+- legt **für jede Nebenstelle der FreePBX ein eigenes Token** an,
+- testet sich selbst und zeigt Server-URL und Tokens an,
+- speichert die Token-Liste zusätzlich in `/root/vocavi-tokens-<datum>.csv` (nur für root lesbar).
+
+Weitere Aufrufe:
+
+```bash
+# Update: vocavi.php wird erneuert, config.php und Tokens bleiben erhalten
+curl -fsSL https://raw.githubusercontent.com/QCG5OLF5ZU9L2W/Vocavi/main/install.sh | sudo bash
+
+# nur neue Nebenstellen nachtragen
+curl -fsSL https://raw.githubusercontent.com/QCG5OLF5ZU9L2W/Vocavi/main/install.sh | sudo bash -s -- --add-user
+
+# nur eine bestimmte Nebenstelle
+curl -fsSL https://raw.githubusercontent.com/QCG5OLF5ZU9L2W/Vocavi/main/install.sh | sudo bash -s -- --add-user --ext 201
+
+# entfernen (config.php wird nach /root gesichert)
+curl -fsSL https://raw.githubusercontent.com/QCG5OLF5ZU9L2W/Vocavi/main/install.sh | sudo bash -s -- --uninstall
+```
+
+Weitere Optionen: `--webroot DIR`, `--dir NAME`, `--ref TAG` (bestimmte Version), `--no-user`.
+Wer Skripte nicht ungesehen ausführen möchte: `install.sh` erst herunterladen, lesen, dann mit `sudo bash install.sh` starten.
+
+### Manuelle Installation
 
 ```bash
 # als root auf der FreePBX
@@ -57,6 +93,18 @@ curl -k -X POST https://<pbx>/vocavi/vocavi.php \
 ```
 
 Jeder Anruf wird ins Syslog geschrieben (`journalctl -t vocavi`).
+
+### Webserver: was zu prüfen ist
+
+- **HTTPS:** Funktioniert `https://<pbx>/admin`, funktioniert auch `https://<pbx>/vocavi/vocavi.php`. Zertifikat ggf. unter *Admin → Certificate Management* einrichten.
+- **Anderer Admin-Port** (z. B. 81 oder 8443 über das Sysadmin-Modul): derselbe Port gilt für Vocavi.
+- **FreePBX-Firewall:** Der PC muss die Weboberfläche erreichen dürfen (Zone „Trusted“ oder „Local“).
+- **Nur aus dem eigenen Netz erlauben:** in `/var/www/html/vocavi/.htaccess` ergänzen
+  ```apache
+  <Files "vocavi.php">
+      Require ip 192.168.0.0/16 10.0.0.0/8
+  </Files>
+  ```
 
 ### Sicherheit
 
