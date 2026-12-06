@@ -33,6 +33,21 @@ function fail(int $status, string $error, string $message): void
     respond($status, ['ok' => false, 'error' => $error, 'message' => $message]);
 }
 
+// CORS: allow calls from browser extensions (Firefox: moz-extension://, Chromium: chrome-extension://).
+// Authentication is done by the token header, no cookies are involved.
+$origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+if (preg_match('#^(moz-extension|chrome-extension)://[A-Za-z0-9-]{1,64}$#', $origin)) {
+    header('Access-Control-Allow-Origin: ' . $origin);
+    header('Access-Control-Allow-Methods: POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type, X-Vocavi-Token');
+    header('Access-Control-Max-Age: 600');
+    header('Vary: Origin');
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     fail(405, 'method_not_allowed', 'Use POST.');
 }
