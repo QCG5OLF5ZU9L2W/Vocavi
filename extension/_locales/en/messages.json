@@ -1,46 +1,171 @@
 {
-  "extName": { "message": "Vocavi – Click-to-Call for FreePBX & Asterisk" },
-  "extDescription": { "message": "Call phone numbers from web pages with your desk phone: your PBX rings your extension first, then connects you to the number." },
-  "actionTitle": { "message": "Call a number via your PBX" },
-  "menuDialSelection": { "message": "Call “%s” with Vocavi" },
-
-  "notifyTitle": { "message": "Vocavi" },
+  "extName": {
+    "message": "Vocavi – Click-to-Call for FreePBX & Asterisk"
+  },
+  "extDescription": {
+    "message": "Call phone numbers from web pages with your desk phone – via your PBX (FreePBX/Asterisk) or directly on a Snom or Yealink phone."
+  },
+  "actionTitle": {
+    "message": "Call a number via your PBX"
+  },
+  "menuDialSelection": {
+    "message": "Call “%s” with Vocavi"
+  },
+  "notifyTitle": {
+    "message": "Vocavi"
+  },
   "notifyRinging": {
     "message": "Your phone ($EXT$) is ringing – pick up to call $NUMBER$.",
     "placeholders": {
-      "number": { "content": "$1" },
-      "ext": { "content": "$2" }
+      "number": {
+        "content": "$1"
+      },
+      "ext": {
+        "content": "$2"
+      }
     }
   },
-  "errNotConfigured": { "message": "Please enter the server URL and your token in the add-on settings first." },
-  "errNoNumber": { "message": "No phone number found in the selection." },
-  "errUnauthorized": { "message": "The server rejected your token." },
-  "errTimeout": { "message": "The server did not respond in time." },
-  "errNetwork": { "message": "Could not reach the server. Check the URL and the certificate." },
+  "errNotConfigured": {
+    "message": "Please set up the connection in the add-on settings first."
+  },
+  "errNoNumber": {
+    "message": "No phone number found in the selection."
+  },
+  "errUnauthorized": {
+    "message": "The server rejected your token."
+  },
+  "errTimeout": {
+    "message": "The server did not respond in time."
+  },
+  "errNetwork": {
+    "message": "Could not reach the server. Check the URL and the certificate."
+  },
   "errServer": {
     "message": "Server error: $MSG$",
-    "placeholders": { "msg": { "content": "$1" } }
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
   },
-
-  "popupPlaceholder": { "message": "Phone number" },
-  "popupCall": { "message": "Call" },
-  "popupCalling": { "message": "Calling …" },
-  "popupSettings": { "message": "Settings" },
-
-  "optHeading": { "message": "Vocavi – Settings" },
-  "optServerUrl": { "message": "Server script URL" },
-  "optServerUrlHint": { "message": "Full URL of vocavi.php on your PBX, e.g. https://pbx.example.local/vocavi/vocavi.php" },
-  "optToken": { "message": "Personal token" },
-  "optTokenHint": { "message": "Your administrator assigns you a token in the server configuration. It determines which extension rings." },
-  "optIntercept": { "message": "Handle tel:, callto: and sip: links on web pages with this add-on" },
-  "optSave": { "message": "Save" },
-  "optTest": { "message": "Test connection" },
-  "optSaved": { "message": "Saved." },
-  "optInvalidUrl": { "message": "Please enter a valid http(s) URL." },
-  "optPermissionDenied": { "message": "Access to this server was not granted." },
+  "popupPlaceholder": {
+    "message": "Phone number"
+  },
+  "popupCall": {
+    "message": "Call"
+  },
+  "popupCalling": {
+    "message": "Calling …"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "optHeading": {
+    "message": "Vocavi – Settings"
+  },
+  "optServerUrl": {
+    "message": "Server script URL"
+  },
+  "optServerUrlHint": {
+    "message": "Full URL of vocavi.php on your PBX, e.g. http://pbx.example.local/vocavi/vocavi.php"
+  },
+  "optToken": {
+    "message": "Personal token"
+  },
+  "optTokenHint": {
+    "message": "Your administrator assigns you a token in the server configuration. It determines which extension rings."
+  },
+  "optIntercept": {
+    "message": "Handle tel:, callto: and sip: links on web pages with this add-on"
+  },
+  "optSave": {
+    "message": "Save"
+  },
+  "optTest": {
+    "message": "Test connection"
+  },
+  "optSaved": {
+    "message": "Saved."
+  },
+  "optInvalidUrl": {
+    "message": "Please enter a valid http(s) URL."
+  },
+  "optPermissionDenied": {
+    "message": "Access to this server was not granted."
+  },
   "optTestOk": {
     "message": "Connection OK – calls will ring extension $EXT$.",
-    "placeholders": { "ext": { "content": "$1" } }
+    "placeholders": {
+      "ext": {
+        "content": "$1"
+      }
+    }
   },
-  "optPrivacy": { "message": "Privacy: phone numbers you choose to call are sent only to the server URL you enter here (your own PBX). Nothing is sent to the add-on developer or any third party." }
+  "optPrivacy": {
+    "message": "Privacy: phone numbers you choose to call are sent only to the PBX or phone you enter here. Nothing is sent to the add-on developer or any third party."
+  },
+  "notifyPhoneDialing": {
+    "message": "Your phone is dialling $NUMBER$.",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPhoneAuth": {
+    "message": "The phone rejected the user name or password."
+  },
+  "errPhoneNetwork": {
+    "message": "Could not reach the phone. Check the IP address."
+  },
+  "errPhone": {
+    "message": "The phone reported an error: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "optMode": {
+    "message": "How should calls be placed?"
+  },
+  "optModePbx": {
+    "message": "Via the PBX (FreePBX/Asterisk with server script): your phone rings first, then the call is connected"
+  },
+  "optModeSnom": {
+    "message": "Directly on a Snom phone (no server script)"
+  },
+  "optModeYealink": {
+    "message": "Directly on a Yealink phone (no server script)"
+  },
+  "optPhoneHost": {
+    "message": "IP address of the phone"
+  },
+  "optPhoneHostHint": {
+    "message": "e.g. 192.168.1.50 – or with scheme, e.g. https://192.168.1.50"
+  },
+  "optPhoneUser": {
+    "message": "User name"
+  },
+  "optPhonePass": {
+    "message": "Password"
+  },
+  "optCountryCode": {
+    "message": "Own country code"
+  },
+  "optOutboundPrefix": {
+    "message": "Trunk prefix (optional)"
+  },
+  "optNumberHint": {
+    "message": "Country code: turns +49 30 … into 030 …. Trunk prefix: a digit dialled before external numbers, e.g. 0 – usually empty."
+  },
+  "optSnomHint": {
+    "message": "Snom: enter the user name and password of the phone's web interface. The phone dials immediately via speaker or headset."
+  },
+  "optYealinkHint": {
+    "message": "Yealink: in the phone's web interface under Features → Remote Control (on some models Features → Action URL) add this PC's IP address to the \"Action URI Allow IP List\". On the first call the phone asks for permission – confirm with OK on the phone."
+  },
+  "optTestPhoneOk": {
+    "message": "Phone reachable."
+  }
 }

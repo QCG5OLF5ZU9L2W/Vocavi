@@ -7,13 +7,54 @@
 <body class="options">
   <h1 data-i18n="optHeading"></h1>
   <form id="options-form">
-    <label for="serverUrl" data-i18n="optServerUrl"></label>
-    <input id="serverUrl" type="url" placeholder="https://pbx.example.local/vocavi/vocavi.php" required>
-    <small data-i18n="optServerUrlHint"></small>
+    <fieldset class="modes">
+      <legend data-i18n="optMode"></legend>
+      <label class="checkbox"><input type="radio" name="mode" value="pbx"> <span data-i18n="optModePbx"></span></label>
+      <label class="checkbox"><input type="radio" name="mode" value="snom"> <span data-i18n="optModeSnom"></span></label>
+      <label class="checkbox"><input type="radio" name="mode" value="yealink"> <span data-i18n="optModeYealink"></span></label>
+    </fieldset>
 
-    <label for="token" data-i18n="optToken"></label>
-    <input id="token" type="password" autocomplete="off" required>
-    <small data-i18n="optTokenHint"></small>
+    <div id="pbx-fields">
+      <label for="serverUrl" data-i18n="optServerUrl"></label>
+      <input id="serverUrl" type="url" placeholder="http://pbx.example.local/vocavi/vocavi.php">
+      <small data-i18n="optServerUrlHint"></small>
+
+      <label for="token" data-i18n="optToken"></label>
+      <input id="token" type="password" autocomplete="off">
+      <small data-i18n="optTokenHint"></small>
+    </div>
+
+    <div id="phone-fields" hidden>
+      <p class="hint" id="hint-snom" data-i18n="optSnomHint"></p>
+      <p class="hint" id="hint-yealink" data-i18n="optYealinkHint"></p>
+
+      <label for="phoneHost" data-i18n="optPhoneHost"></label>
+      <input id="phoneHost" type="text" placeholder="192.168.1.50" autocomplete="off">
+      <small data-i18n="optPhoneHostHint"></small>
+
+      <div class="row">
+        <div>
+          <label for="phoneUser" data-i18n="optPhoneUser"></label>
+          <input id="phoneUser" type="text" autocomplete="off">
+        </div>
+        <div>
+          <label for="phonePass" data-i18n="optPhonePass"></label>
+          <input id="phonePass" type="password" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="countryCode" data-i18n="optCountryCode"></label>
+          <input id="countryCode" type="text" inputmode="numeric" maxlength="4">
+        </div>
+        <div>
+          <label for="outboundPrefix" data-i18n="optOutboundPrefix"></label>
+          <input id="outboundPrefix" type="text" inputmode="numeric" maxlength="4">
+        </div>
+      </div>
+      <small data-i18n="optNumberHint"></small>
+    </div>
 
     <label class="checkbox">
       <input id="interceptLinks" type="checkbox">

@@ -9,8 +9,15 @@ Firefox-Add-on und Server-Skript, mit dem man Telefonnummern auf Webseiten über
 3. Abheben → die Anlage wählt die Zielnummer über die normale ausgehende Route
 
 ```
-Firefox-Add-on ──HTTPS + Token──▶ vocavi.php (auf der FreePBX) ──AMI Originate──▶ Asterisk
+Modus „Telefonanlage“:  Firefox ──HTTP(S) + Token──▶ vocavi.php (FreePBX) ──AMI Originate──▶ Asterisk
+Modus „Snom/Yealink“:   Firefox ──HTTP(S) + Login──▶ Web-Schnittstelle des Telefons ──▶ Telefon wählt sofort
 ```
+
+| Modus | Server-Skript nötig | Ablauf |
+|---|---|---|
+| Telefonanlage (FreePBX/Asterisk) | ja | Ihr Telefon klingelt, Abheben, dann wird verbunden. Ein Token pro Nebenstelle. |
+| Direkt am Snom | nein | Das Telefon wählt sofort über Lautsprecher/Headset. Login = Web-Oberfläche des Telefons. |
+| Direkt am Yealink | nein | Wie Snom. Einmalig die PC-IP in der „Action URI Allow IP List“ des Telefons erlauben. |
 
 ## Inhalt
 
@@ -121,6 +128,27 @@ Standardmäßig klingelt das Telefon und man hebt ab. Soll das Snom sofort im Fr
 ```
 
 ---
+
+## 1b. Ohne Server: direkt am Snom- oder Yealink-Telefon
+
+Kein Server-Skript nötig. In den Add-on-Einstellungen „Direkt am Snom-Telefon“ bzw. „Direkt am Yealink-Telefon“ wählen und eintragen:
+
+- **IP-Adresse des Telefons**, z. B. `192.168.1.50`
+- **Benutzername und Passwort** der Weboberfläche des Telefons
+- **Eigene Ländervorwahl** (Standard `49`) und ggf. **Amtsholung**: Die Nummern werden im Add-on umgewandelt (`+49 (0)30 123` → `030123`), weil hier kein Server das übernimmt.
+
+Das Add-on ruft dabei auf:
+
+| Telefon | Aufruf |
+|---|---|
+| Snom (z. B. D895) | `http://<telefon>/command.htm?number=<nummer>` |
+| Yealink | `http://<telefon>/servlet?key=number=<nummer>` |
+
+**Snom:** In der Weboberfläche sollte die HTTP-Anmeldung aktiv sein (Benutzer/Passwort gesetzt). Zum Testen geht der Aufruf oben auch direkt im Browser.
+
+**Yealink:** In der Weboberfläche unter *Features → Remote Control* (je nach Modell *Features → Action URL*) die IP-Adresse des PCs bei **Action URI Allow IP List** eintragen. Beim ersten Anruf fragt das Telefon „Allow remote control?“: am Telefon mit OK bestätigen.
+
+Hinweis: Benutzername und Passwort des Telefons werden lokal im Browser gespeichert (`storage.local`), nicht synchronisiert.
 
 ## 2. Add-on einrichten
 
