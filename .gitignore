@@ -1,0 +1,4 @@
+dist/
+server/config.php
+extension/LICENSE
+.DS_Store

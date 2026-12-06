@@ -1,0 +1,46 @@
+{
+  "extName": { "message": "Vocavi – Click-to-Call for FreePBX & Asterisk" },
+  "extDescription": { "message": "Call phone numbers from web pages with your desk phone: your PBX rings your extension first, then connects you to the number." },
+  "actionTitle": { "message": "Call a number via your PBX" },
+  "menuDialSelection": { "message": "Call “%s” with Vocavi" },
+
+  "notifyTitle": { "message": "Vocavi" },
+  "notifyRinging": {
+    "message": "Your phone ($EXT$) is ringing – pick up to call $NUMBER$.",
+    "placeholders": {
+      "number": { "content": "$1" },
+      "ext": { "content": "$2" }
+    }
+  },
+  "errNotConfigured": { "message": "Please enter the server URL and your token in the add-on settings first." },
+  "errNoNumber": { "message": "No phone number found in the selection." },
+  "errUnauthorized": { "message": "The server rejected your token." },
+  "errTimeout": { "message": "The server did not respond in time." },
+  "errNetwork": { "message": "Could not reach the server. Check the URL and the certificate." },
+  "errServer": {
+    "message": "Server error: $MSG$",
+    "placeholders": { "msg": { "content": "$1" } }
+  },
+
+  "popupPlaceholder": { "message": "Phone number" },
+  "popupCall": { "message": "Call" },
+  "popupCalling": { "message": "Calling …" },
+  "popupSettings": { "message": "Settings" },
+
+  "optHeading": { "message": "Vocavi – Settings" },
+  "optServerUrl": { "message": "Server script URL" },
+  "optServerUrlHint": { "message": "Full URL of vocavi.php on your PBX, e.g. https://pbx.example.local/vocavi/vocavi.php" },
+  "optToken": { "message": "Personal token" },
+  "optTokenHint": { "message": "Your administrator assigns you a token in the server configuration. It determines which extension rings." },
+  "optIntercept": { "message": "Handle tel:, callto: and sip: links on web pages with this add-on" },
+  "optSave": { "message": "Save" },
+  "optTest": { "message": "Test connection" },
+  "optSaved": { "message": "Saved." },
+  "optInvalidUrl": { "message": "Please enter a valid http(s) URL." },
+  "optPermissionDenied": { "message": "Access to this server was not granted." },
+  "optTestOk": {
+    "message": "Connection OK – calls will ring extension $EXT$.",
+    "placeholders": { "ext": { "content": "$1" } }
+  },
+  "optPrivacy": { "message": "Privacy: phone numbers you choose to call are sent only to the server URL you enter here (your own PBX). Nothing is sent to the add-on developer or any third party." }
+}

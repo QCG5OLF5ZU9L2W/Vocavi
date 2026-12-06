@@ -1,0 +1,4 @@
+# Only vocavi.php may be called directly
+<FilesMatch "^(config|config\.example)\.php$">
+    Require all denied
+</FilesMatch>

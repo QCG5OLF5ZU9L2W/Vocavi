@@ -1,0 +1,46 @@
+{
+  "extName": { "message": "Vocavi – Click-to-Call für FreePBX & Asterisk" },
+  "extDescription": { "message": "Telefonnummern auf Webseiten mit dem Tischtelefon anrufen: Die Telefonanlage lässt zuerst Ihre Nebenstelle klingeln und verbindet dann zur Nummer." },
+  "actionTitle": { "message": "Nummer über die Telefonanlage anrufen" },
+  "menuDialSelection": { "message": "„%s“ mit Vocavi anrufen" },
+
+  "notifyTitle": { "message": "Vocavi" },
+  "notifyRinging": {
+    "message": "Ihr Telefon ($EXT$) klingelt – abheben, um $NUMBER$ anzurufen.",
+    "placeholders": {
+      "number": { "content": "$1" },
+      "ext": { "content": "$2" }
+    }
+  },
+  "errNotConfigured": { "message": "Bitte zuerst Server-URL und Token in den Add-on-Einstellungen eintragen." },
+  "errNoNumber": { "message": "In der Auswahl wurde keine Telefonnummer gefunden." },
+  "errUnauthorized": { "message": "Der Server hat das Token abgelehnt." },
+  "errTimeout": { "message": "Der Server hat nicht rechtzeitig geantwortet." },
+  "errNetwork": { "message": "Server nicht erreichbar. Bitte URL und Zertifikat prüfen." },
+  "errServer": {
+    "message": "Serverfehler: $MSG$",
+    "placeholders": { "msg": { "content": "$1" } }
+  },
+
+  "popupPlaceholder": { "message": "Telefonnummer" },
+  "popupCall": { "message": "Anrufen" },
+  "popupCalling": { "message": "Wähle …" },
+  "popupSettings": { "message": "Einstellungen" },
+
+  "optHeading": { "message": "Vocavi – Einstellungen" },
+  "optServerUrl": { "message": "URL des Server-Skripts" },
+  "optServerUrlHint": { "message": "Vollständige URL von vocavi.php auf der Telefonanlage, z. B. https://pbx.example.local/vocavi/vocavi.php" },
+  "optToken": { "message": "Persönliches Token" },
+  "optTokenHint": { "message": "Das Token vergibt der Administrator in der Server-Konfiguration. Es legt fest, welche Nebenstelle klingelt." },
+  "optIntercept": { "message": "tel:-, callto:- und sip:-Links auf Webseiten mit diesem Add-on wählen" },
+  "optSave": { "message": "Speichern" },
+  "optTest": { "message": "Verbindung testen" },
+  "optSaved": { "message": "Gespeichert." },
+  "optInvalidUrl": { "message": "Bitte eine gültige http(s)-URL eingeben." },
+  "optPermissionDenied": { "message": "Der Zugriff auf diesen Server wurde nicht erlaubt." },
+  "optTestOk": {
+    "message": "Verbindung OK – Anrufe klingeln an Nebenstelle $EXT$.",
+    "placeholders": { "ext": { "content": "$1" } }
+  },
+  "optPrivacy": { "message": "Datenschutz: Die Telefonnummern, die Sie anrufen, werden ausschließlich an die hier eingetragene Server-URL (Ihre eigene Telefonanlage) gesendet. Es werden keine Daten an den Entwickler oder Dritte übertragen." }
+}
